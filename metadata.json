@@ -1,0 +1,8 @@
+{
+  "name": "Neon Synth Snake",
+  "description": "A dark neon stylized web app that combines a Snake game with a music player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
