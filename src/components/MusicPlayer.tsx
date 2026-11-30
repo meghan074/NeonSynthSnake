@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Play, Pause, SkipForward, SkipBack, Volume2, VolumeX, Music } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Play, Pause, SkipForward, SkipBack, Music } from 'lucide-react';
 
 const TRACKS = [
   {
@@ -34,11 +34,13 @@ export function MusicPlayer() {
     const audio = audioRef.current;
     
     const setAudioData = () => {
-      setDuration(audio.duration);
+      if (Number.isFinite(audio.duration)) setDuration(audio.duration);
     };
 
     const setAudioTime = () => {
-      setProgress((audio.currentTime / audio.duration) * 100);
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setProgress((audio.currentTime / audio.duration) * 100);
+      }
     };
     
     const handleEnded = () => {
@@ -58,6 +60,9 @@ export function MusicPlayer() {
       audio.removeEventListener('timeupdate', setAudioTime);
       audio.removeEventListener('ended', handleEnded);
       audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      if (audioRef.current === audio) audioRef.current = null;
     };
   }, [currentTrackIndex]);
 
